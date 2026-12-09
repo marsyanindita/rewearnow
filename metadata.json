@@ -1,0 +1,6 @@
+{
+  "name": "ReWear",
+  "description": "Marketplace fashion dan barang pakai preloved dengan analisis kondisi objektif dan rekomendasi harga transparan berbasis Firebase Firestore.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

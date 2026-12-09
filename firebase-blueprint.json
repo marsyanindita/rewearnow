@@ -1,0 +1,233 @@
+{
+  "entities": {
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Publicly visible display profile for buyers and sellers on ReWear.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "city": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Private PII shipping address and contact details restricted strictly to the user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "address": { "type": "string", "maxLength": 400 },
+        "city": { "type": "string", "maxLength": 80 },
+        "postalCode": { "type": "string", "maxLength": 12 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "updatedAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Item added to a user's shopping bag.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "brand": { "type": "string", "maxLength": 80 },
+        "category": { "type": "string", "maxLength": 40 },
+        "price": { "type": "number" },
+        "photo": { "type": "string", "maxLength": 450000 },
+        "size": { "type": "string", "maxLength": 40 },
+        "conditionGrade": { "type": "string", "maxLength": 40 },
+        "sellerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "sellerName": { "type": "string", "maxLength": 100 },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "productName", "price", "sellerUid", "addedAt"]
+    },
+    "FavoriteItem": {
+      "title": "FavoriteItem",
+      "description": "Product saved to a user's favorites list.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "addedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Preloved fashion product listing with condition analysis and price transparency.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sellerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "sellerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "category": { "type": "string", "enum": ["Pakaian", "Sepatu", "Tas", "Hijab", "Lainnya"] },
+        "subCategory": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "brand": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "photos": { "type": "array" },
+        "videoUrl": { "type": "string", "maxLength": 500 },
+        "illustrationPreset": { "type": "string", "maxLength": 40 },
+        "initialPrice": { "type": "number" },
+        "usageMonths": { "type": "number" },
+        "usageLabel": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 1500 },
+        "attributes": { "type": "object" },
+        "conditionScore": { "type": "number" },
+        "conditionGrade": { "type": "string", "enum": ["Sangat Istimewa", "Sangat Baik", "Baik", "Cukup", "Kurang Baik"] },
+        "conditionDetails": { "type": "array" },
+        "conditionNotes": { "type": "string", "maxLength": 600 },
+        "analysisMode": { "type": "string", "enum": ["rule_simulation", "ai_vision"] },
+        "priceMin": { "type": "number" },
+        "priceMax": { "type": "number" },
+        "priceSuggested": { "type": "number" },
+        "sellingPrice": { "type": "number" },
+        "priceExplanation": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["published", "sold", "archived"] },
+        "stock": { "type": "number" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "sellerUid",
+        "sellerName",
+        "name",
+        "category",
+        "subCategory",
+        "brand",
+        "initialPrice",
+        "usageMonths",
+        "conditionScore",
+        "conditionGrade",
+        "priceMin",
+        "priceMax",
+        "priceSuggested",
+        "sellingPrice",
+        "status",
+        "stock",
+        "isDemo",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Checkout transaction between a buyer and a seller with simulated payment and shipping tracking.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "buyerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "sellerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "sellerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "shippingCost": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["QRIS", "COD"] },
+        "paymentStatus": { "type": "string", "enum": ["paid_simulated", "cod_pending", "completed"] },
+        "shippingAddress": { "type": "object" },
+        "courier": { "type": "string", "maxLength": 50 },
+        "trackingNumber": { "type": "string", "maxLength": 60 },
+        "status": { "type": "string", "enum": ["menunggu_konfirmasi", "dikemas", "dikirim", "selesai", "dibatalkan"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderNumber",
+        "buyerUid",
+        "buyerName",
+        "sellerUid",
+        "sellerName",
+        "items",
+        "subtotal",
+        "shippingCost",
+        "totalAmount",
+        "paymentMethod",
+        "paymentStatus",
+        "shippingAddress",
+        "courier",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProductReview": {
+      "title": "ProductReview",
+      "description": "Buyer rating and review for a preloved product or seller.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 2, "maxLength": 800 },
+        "verifiedPurchase": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "authorUid", "authorName", "rating", "comment", "verifiedPurchase", "createdAt"]
+    },
+    "ProductMessage": {
+      "title": "ProductMessage",
+      "description": "Direct buyer-to-seller question and reply thread for a product.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "buyerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "sellerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "sellerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "question": { "type": "string", "minLength": 2, "maxLength": 800 },
+        "reply": { "type": "string", "maxLength": 800 },
+        "status": { "type": "string", "enum": ["open", "replied"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "productName", "buyerUid", "buyerName", "sellerUid", "sellerName", "question", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Public display profile of a ReWear user."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Private PII (email, phone, shipping address) readable and writable only by the owner."
+    },
+    "/users/{userId}/cart/{productId}": {
+      "schema": { "$ref": "#/entities/CartItem" },
+      "description": "User's persistent shopping cart items."
+    },
+    "/users/{userId}/favorites/{productId}": {
+      "schema": { "$ref": "#/entities/FavoriteItem" },
+      "description": "User's saved favorite product references."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Published and seller-managed preloved product listings."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Orders linking buyerUid and sellerUid with simulated payment and tracking."
+    },
+    "/productReviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ProductReview" },
+      "description": "Publicly readable product reviews written by signed-in buyers."
+    },
+    "/productMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ProductMessage" },
+      "description": "Private Q&A messages between a specific buyer and seller for a product."
+    }
+  }
+}
